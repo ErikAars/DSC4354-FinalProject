@@ -1,0 +1,20 @@
+How it works
+
+It loads the audio at 16 kHz mono, trims silence, and splits it into overlapping 4-second windows.
+Each window is scored, the scores are aggregated (mean by default), and the result is compared to a threshold with an "uncertain" band around it.
+The window_scores are useful for the UI, for example to highlight which segments look synthetic.
+
+Two backends, switched by the BACKEND constant
+
+"hf" (default) uses a pretrained wav2vec2-style classifier from Hugging Face. It needs no training. It finds the "fake" class from the model's labels automatically, so you can swap HF_MODEL_ID for another audio-classification model.
+"classical" uses MFCC and LFCC features with gradient boosting. Train it with python deepfake_detector.py train data/, using data/real/ and data/fake/ folders. ASVspoof, WaveFake, and In-the-Wild are the standard datasets.
+
+The tunable constants are all at the top of the file: window and hop length, threshold, uncertain band, aggregation mode, duration limits, and allowed extensions.
+
+What I tested
+I checked that the file compiles and that the error path works. I couldn't download the Hugging Face model in my sandbox, so I haven't run real inference. Confirm HF_MODEL_ID loads on your machine first. If the model's label names don't contain "fake" or "spoof", the code raises an error that tells you to edit FAKE_LABEL_KEYWORDS.
+
+Limits to expect
+Deepfake detectors generalize poorly. A model trained on one set of voice generators often drops sharply on new ones, and on compressed phone or WhatsApp audio. Treat the output as a probability, not proof. The "uncertain" label exists for that reason, and you should show it to users. If you build something serious, evaluate on audio from generators your model hasn't seen, and set the threshold from that evaluation.
+
+Install with pip install torch transformers librosa soundfile numpy scikit-learn joblib
