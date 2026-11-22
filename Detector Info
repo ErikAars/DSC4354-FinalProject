@@ -18,3 +18,17 @@ Limits to expect
 Deepfake detectors generalize poorly. A model trained on one set of voice generators often drops sharply on new ones, and on compressed phone or WhatsApp audio. Treat the output as a probability, not proof. The "uncertain" label exists for that reason, and you should show it to users. If you build something serious, evaluate on audio from generators your model hasn't seen, and set the threshold from that evaluation.
 
 Install with pip install torch transformers librosa soundfile numpy scikit-learn joblib
+
+
+Model information:
+By default it uses MelodyMachine/Deepfake-audio-detection-V2, a community model on Hugging Face (set in the HF_MODEL_ID constant). As far as I know it's a wav2vec2-based audio classifier fine-tuned to label speech as real or fake. I couldn't download it in my sandbox, so I haven't confirmed that it loads or what it was trained on. Please check its model card before relying on it.
+
+That matters because a community model's accuracy depends on its training data, which is often a single dataset or a few voice generators. Check its card for:
+
+Which datasets and generators it was trained on.
+Its reported accuracy, and whether that was measured on held-out speakers or generators.
+Its license, especially if the UI is for anything beyond personal use.
+
+You can swap in another model by changing HF_MODEL_ID. Any Hugging Face audio-classification model should work as long as one of its labels contains a word like "fake" or "spoof" (otherwise adjust FAKE_LABEL_KEYWORDS). You can find alternatives by searching the Hub for "audio deepfake detection" or "ASVspoof".
+
+If you want something you can fully control and explain, the "classical" backend uses features and a classifier you train yourself on a dataset you pick. It will usually be less accurate than a fine-tuned wav2vec2 model, but you know exactly what it learned from. A middle option is to fine-tune a wav2vec2 or XLS-R model yourself on ASVspoof or In-the-Wild data, which I can help set up
