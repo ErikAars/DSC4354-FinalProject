@@ -1,0 +1,10 @@
+gradio>=4.44
+torch
+torchaudio
+transformers
+speechbrain
+librosa
+soundfile
+numpy
+scikit-learn
+joblib
