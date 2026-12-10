@@ -1,0 +1,16 @@
+# Python 3.10 - 3.13
+# CPU-only torch is smaller; install it first if you want it:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+torch>=2.1
+torchaudio>=2.1
+streamlit>=1.40          # st.audio_input + material icons
+librosa>=0.10
+soundfile>=0.12
+numpy>=1.24
+scikit-learn>=1.3
+speechbrain>=1.0
+transformers>=4.40
+huggingface_hub>=0.23
+
+# Optional: offline TTS for generating a synthetic demo clip
+# pyttsx3>=2.90

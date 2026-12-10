@@ -1,9 +1,0 @@
-enrolled/
-logs/
-pretrained_models/
-selftest_audio/
-deepfake_classical.joblib
-**pycache**/
-\*.pyc
-.venv/
-.DS_Store

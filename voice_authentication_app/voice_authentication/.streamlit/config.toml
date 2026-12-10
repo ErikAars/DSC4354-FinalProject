@@ -1,0 +1,7 @@
+[theme]
+base = "dark"                         # "light" or "dark": starting point for everything below
+primaryColor = "#D6A600"              # buttons, sliders, focused inputs, active tab (Baylor green)
+backgroundColor = "#154734"           # main page background
+secondaryBackgroundColor = "#013220"  # sidebar, input boxes, code block background
+textColor = "#D6A600"                 # all text
+font = "sans serif"                   # "sans serif", "serif", or "monospace"
