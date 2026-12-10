@@ -1,9 +1,9 @@
-# voiceprints and attempt logs are biometric data: don't commit without signed consent
 enrolled/
 logs/
-# downloaded models and scratch audio
 pretrained_models/
 selftest_audio/
 deepfake_classical.joblib
-__pycache__/
-*.pyc
+**pycache**/
+\*.pyc
+.venv/
+.DS_Store
